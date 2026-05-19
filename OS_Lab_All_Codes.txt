@@ -1,0 +1,1188 @@
+# OS Lab Assignment Solutions
+
+Based on the uploaded file 
+
+---
+
+# 1. Basic Linux Commands
+
+## 1. Change password
+
+```bash
+passwd
+```
+
+## 2. Display system date
+
+```bash
+date
+```
+
+## 3. Count lines in /etc/passwd
+
+```bash
+wc -l /etc/passwd
+```
+
+## 4. Find who else is on the system
+
+```bash
+who
+```
+
+## 5. Redirect man page of date to mydate
+
+```bash
+man date > mydate
+```
+
+## 6. Create subdirectory mydir
+
+```bash
+mkdir mydir
+```
+
+## 7. Move mydate into mydir
+
+```bash
+mv mydate mydir
+```
+
+## 8. Copy mydate to ourdate
+
+```bash
+cd mydir
+cp mydate ourdate
+```
+
+## 9. List contents of mydir
+
+```bash
+ls
+```
+
+## 10. Long listing of ourdate
+
+```bash
+ls -l ourdate
+```
+
+## 11. Display current directory path
+
+```bash
+pwd
+```
+
+## 12. Move files back to home directory
+
+```bash
+mv * ~
+```
+
+## 13. Display first 5 lines of mydate
+
+```bash
+head -5 mydate
+```
+
+## 14. Display last 8 lines of mydate
+
+```bash
+tail -8 mydate
+```
+
+## 15. Remove mydir
+
+```bash
+rmdir mydir
+```
+
+## 16. Redirect long listing to file list
+
+```bash
+ls -l > list
+```
+
+## 17. Create capitals files and concatenate
+
+```bash
+echo -e "Mumbai\nChennai\nBhopal\nPatna\nJaipur" > capitals1
+
+echo -e "Lucknow\nKolkata\nPanaji\nRanchi\nShimla" > capitals2
+
+echo -e "Dispur\nAgartala\nAizawl\nKohima\nImphal" > capitals3
+
+cat capitals1 capitals2 capitals3 > capitals
+```
+
+## 18. Append capitals2 to capitals
+
+```bash
+cat capitals2 >> capitals
+```
+
+## 19. Give read/write permission to all
+
+```bash
+chmod a+rw capitals
+```
+
+## 20. Give read permission only to owner
+
+```bash
+chmod 400 capitals
+```
+
+Result:
+File becomes read-only. Changes cannot be saved.
+
+## 21. Create alias
+
+```bash
+alias mergecap='cat capitals1 capitals2 capitals3 > capitals'
+mergecap
+```
+
+## 22. Count occurrences of “the”
+
+```bash
+grep -o "the" mydate | wc -l
+```
+
+## 23. Find line numbers containing “date”
+
+```bash
+grep -n "date" mydate
+```
+
+## 24. Print lines without “i”
+
+```bash
+grep -v "i" mydate
+```
+
+## 25. List 4-letter words
+
+```bash
+grep -o '\b....\b' mydate
+```
+
+## 26. Paste states and capitals
+
+```bash
+echo -e "Assam\nManipur\nMizoram\nNagaland\nTripura" > mystates
+
+echo -e "Dispur\nImphal\nAizawl\nKohima\nAgartala" > mycapitals
+
+paste mystates mycapitals
+```
+
+## 27. Print 1st and 3rd columns of /etc/passwd
+
+```bash
+cut -d ":" -f1,3 /etc/passwd
+```
+
+## 28. Count logged-in users and store using tee
+
+```bash
+who | tee users.txt | wc -l
+```
+
+## 29. Convert mystates to uppercase
+
+```bash
+tr 'a-z' 'A-Z' < mystates
+```
+
+## 30. Display common values between files
+
+```bash
+comm file1 file2
+```
+
+---
+
+# 2. Advanced Linux Commands
+
+## 1. Create Student1 file
+
+```bash
+nano Student1
+```
+
+Paste student records and save.
+
+---
+
+## 2. Extract BTech students
+
+```bash
+grep "BTech" Student1 > Btech
+```
+
+## 3. Extract TY students
+
+```bash
+grep "TY" Student1 > TY
+```
+
+## 4. Extract SY students
+
+```bash
+grep "SY" Student1 > SY
+```
+
+## 5. Combine SY and TY
+
+```bash
+cat SY TY > SYTY
+```
+
+## 6. Sort based on Roll No
+
+```bash
+sort -k6 -n Student1 > Student2
+```
+
+## 7. Compare Student1 and Btech
+
+```bash
+cmp Student1 Btech > Student2
+```
+
+## 8. Extract PRN, Name, Year, Division
+
+```bash
+awk '{print $1,$2,$3,$4,$5}' Student1 > Student3
+```
+
+## 9. Same as above
+
+```bash
+awk '{print $1,$2,$3,$4,$5}' Student1 > Student3
+```
+
+## 10. Extract Roll No, Email, Gender
+
+```bash
+awk '{print $7,$8,$9}' Student1 > Student4
+```
+
+## 11. Combine Student3 and Student4
+
+```bash
+paste Student3 Student4 > Student5
+```
+
+## 12. Convert Student1 to uppercase
+
+```bash
+tr 'a-z' 'A-Z' < Student1 > Student6
+```
+
+Compare Student1 and BTech
+
+```bash
+diff Student1 Btech > Student7
+```
+
+## 13. Difference between Student1 and Btech
+
+```bash
+diff Student1 Btech > Student8
+```
+
+## 14. Common entries
+
+```bash
+comm -12 Student1 Btech > Student9
+```
+
+## 15. Change permissions and count male students
+
+```bash
+chmod go-rw SY
+chmod u+rwx,o+rwx SY
+
+grep -c "Male" Student1
+```
+
+## 16. Count student names
+
+```bash
+awk '{print $2}' Student1 | wc -l
+```
+
+## 17. Count students in Student1
+
+```bash
+wc -l Student1
+```
+
+## 18. Store files/directories info
+
+```bash
+find . | tee ufile | awk '
+BEGIN{f=0;d=0}
+{
+if(system("[ -f \""$0"\" ]")==0) f++;
+else if(system("[ -d \""$0"\" ]")==0) d++;
+}
+END{
+print "Files:",f;
+print "Directories:",d;
+}'
+```
+
+---
+
+# 3. Shell Scripting - I
+
+## 1. ls, date, pwd repeatedly
+
+```bash
+#!/bin/bash
+
+while true
+do
+ls
+date
+pwd
+sleep 5
+done
+```
+
+## 2. Variable assignment
+
+```bash
+#!/bin/bash
+
+a=10
+echo a
+echo $a
+```
+
+## 3. Variables are untyped
+
+```bash
+#!/bin/bash
+
+a=10
+echo $a
+
+a="Hello"
+echo $a
+```
+
+## 4. Accept number from keyboard
+
+```bash
+#!/bin/bash
+
+echo "Enter number:"
+read n
+echo $n
+```
+
+## 5. Command line arguments
+
+```bash
+#!/bin/bash
+
+echo $1
+echo $2
+```
+
+## 6. Display environment variables
+
+```bash
+#!/bin/bash
+
+echo $SHELL
+echo $PATH
+echo $HOME
+```
+
+## 7. Create two files
+
+```bash
+#!/bin/bash
+
+read f1
+read f2
+
+touch $f1 $f2
+```
+
+## 8. Create directories from arguments
+
+```bash
+#!/bin/bash
+
+mkdir $1 $2
+```
+
+## 9. Copy file contents
+
+```bash
+#!/bin/bash
+
+cp $1 $2
+```
+
+## 10. Rename file
+
+```bash
+#!/bin/bash
+
+mv $1 $2
+```
+
+## 11. Integer arithmetic
+
+```bash
+#!/bin/bash
+
+a=10
+b=5
+
+echo $((a+b))
+echo $((a-b))
+echo $((a*b))
+echo $((a/b))
+```
+
+## 12. Float arithmetic
+
+```bash
+#!/bin/bash
+
+a=10.5
+b=2.5
+
+echo "$a + $b" | bc
+echo "$a - $b" | bc
+echo "$a * $b" | bc
+echo "scale=2; $a / $b" | bc
+```
+
+---
+
+# 4. Shell Scripting - II
+
+## 1. Check number > 10
+
+```bash
+#!/bin/bash
+
+read n
+
+if [ $n -gt 10 ]
+then
+echo "Greater than 10"
+fi
+```
+
+## 2. Check file exists
+
+```bash
+#!/bin/bash
+
+read f
+
+if [ -f $f ]
+then
+echo "Exists"
+else
+touch $f
+fi
+```
+
+## 3. Check directory
+
+```bash
+#!/bin/bash
+
+if [ -d $1 ]
+then
+echo "Directory exists"
+else
+mkdir $2
+fi
+```
+
+## 4. Argument count > 5
+
+```bash
+#!/bin/bash
+
+if [ $# -gt 5 ]
+then
+echo "Too many arguments"
+fi
+```
+
+## 5. Check file or directory
+
+```bash
+#!/bin/bash
+
+if [ -f $1 ]
+then
+echo "File"
+elif [ -d $1 ]
+then
+echo "Directory"
+fi
+```
+
+## 6. Check month August or October
+
+```bash
+#!/bin/bash
+
+read m
+
+if [ $m = "August" ] || [ $m = "October" ]
+then
+echo "Valid"
+fi
+```
+
+## 7. Check file/directory exists
+
+```bash
+#!/bin/bash
+
+if [ -e $1 ]
+then
+echo "Exists"
+fi
+```
+
+## 8. Check readable file
+
+```bash
+#!/bin/bash
+
+if [ -f $1 ] && [ -r $1 ]
+then
+echo "Readable"
+fi
+```
+
+## 9. Check present month August
+
+```bash
+#!/bin/bash
+
+m=$(date +%B)
+
+if [ $m = "August" ]
+then
+echo "August"
+else
+echo "Not August"
+fi
+```
+
+## 10. Check root or regular user
+
+```bash
+#!/bin/bash
+
+if [ $UID -eq 0 ]
+then
+echo "Root user"
+else
+echo "Regular user"
+fi
+```
+
+## 11. Arguments > 3
+
+```bash
+#!/bin/bash
+
+if [ $# -gt 3 ]
+then
+echo $@
+else
+echo "type more next time"
+fi
+```
+
+---
+
+# 5. Process Scheduling Algorithms
+
+## FCFS Formula
+
+```text
+Turnaround Time = Completion Time - Arrival Time
+
+Waiting Time = Turnaround Time - Burst Time
+```
+
+## SJF
+
+* Select process with shortest burst time first.
+
+## Round Robin
+
+* Execute each process for fixed time quantum.
+
+## Priority Scheduling
+
+* Execute highest priority process first.
+
+---
+
+# 6. Banker’s Algorithm (C Program)
+
+```c
+#include<stdio.h>
+
+int main()
+{
+    int alloc[10][10],max[10][10],need[10][10];
+    int avail[10],finish[10]={0};
+    int safe[10];
+    int n,m,i,j,k=0;
+
+    printf("Enter processes: ");
+    scanf("%d",&n);
+
+    printf("Enter resources: ");
+    scanf("%d",&m);
+
+    printf("Enter allocation matrix:\n");
+    for(i=0;i<n;i++)
+        for(j=0;j<m;j++)
+            scanf("%d",&alloc[i][j]);
+
+    printf("Enter max matrix:\n");
+    for(i=0;i<n;i++)
+        for(j=0;j<m;j++)
+            scanf("%d",&max[i][j]);
+
+    printf("Enter available resources:\n");
+    for(i=0;i<m;i++)
+        scanf("%d",&avail[i]);
+
+    for(i=0;i<n;i++)
+        for(j=0;j<m;j++)
+            need[i][j]=max[i][j]-alloc[i][j];
+
+    int count=0;
+
+    while(count<n)
+    {
+        for(i=0;i<n;i++)
+        {
+            if(finish[i]==0)
+            {
+                int flag=1;
+
+                for(j=0;j<m;j++)
+                {
+                    if(need[i][j]>avail[j])
+                    {
+                        flag=0;
+                        break;
+                    }
+                }
+
+                if(flag)
+                {
+                    safe[k++]=i;
+
+                    for(j=0;j<m;j++)
+                        avail[j]+=alloc[i][j];
+
+                    finish[i]=1;
+                    count++;
+                }
+            }
+        }
+    }
+
+    printf("Safe sequence:\n");
+
+    for(i=0;i<n;i++)
+        printf("P%d ",safe[i]);
+
+    return 0;
+}
+```
+
+---
+
+# 7. FIFO Page Replacement
+
+```c
+#include<stdio.h>
+
+int main()
+{
+    int pages[50],frame[10];
+    int n,f,i,j,k=0,pf=0;
+
+    printf("Enter number of pages: ");
+    scanf("%d",&n);
+
+    printf("Enter page sequence:\n");
+
+    for(i=0;i<n;i++)
+        scanf("%d",&pages[i]);
+
+    printf("Enter frame size: ");
+    scanf("%d",&f);
+
+    for(i=0;i<f;i++)
+        frame[i]=-1;
+
+    for(i=0;i<n;i++)
+    {
+        int found=0;
+
+        for(j=0;j<f;j++)
+        {
+            if(frame[j]==pages[i])
+            {
+                found=1;
+                break;
+            }
+        }
+
+        if(!found)
+        {
+            frame[k]=pages[i];
+            k=(k+1)%f;
+            pf++;
+        }
+    }
+
+    printf("Page Faults = %d",pf);
+
+    return 0;
+}
+```
+
+---
+
+# 8. LRU Page Replacement
+
+```c
+#include<stdio.h>
+
+int main()
+{
+    int pages[50],frame[10],time[10];
+    int n,f,i,j,pf=0,counter=0;
+
+    printf("Enter number of pages: ");
+    scanf("%d",&n);
+
+    printf("Enter page sequence:\n");
+
+    for(i=0;i<n;i++)
+        scanf("%d",&pages[i]);
+
+    printf("Enter frame size: ");
+    scanf("%d",&f);
+
+    for(i=0;i<f;i++)
+        frame[i]=-1;
+
+    for(i=0;i<n;i++)
+    {
+        int found=0;
+
+        for(j=0;j<f;j++)
+        {
+            if(frame[j]==pages[i])
+            {
+                counter++;
+                time[j]=counter;
+                found=1;
+                break;
+            }
+        }
+
+        if(!found)
+        {
+            int pos=0;
+
+            for(j=1;j<f;j++)
+            {
+                if(time[j]<time[pos])
+                    pos=j;
+            }
+
+            frame[pos]=pages[i];
+            counter++;
+            time[pos]=counter;
+            pf++;
+        }
+    }
+
+    printf("Page Faults = %d",pf);
+
+    return 0;
+}
+```
+
+
+
+# 8. OS Course Project Phase 1 & Phase 2
+
+Based on the uploaded assignment PDF 
+
+---
+
+# Question 1
+
+## Opcode & Operand Error Program with OS Execution
+
+## User Program
+
+```text id="oofkqg"
+GD10
+PD10
+LR20
+SR20
+XX30
+H
+```
+
+* `XX` → Invalid Opcode Error
+* Invalid operand can also be used like:
+
+```text id="h2u4b4"
+GD2A
+```
+
+---
+
+# C Program for Opcode & Operand Error Detection
+
+```c id="6avt2s"
+#include<stdio.h>
+#include<string.h>
+#include<stdlib.h>
+
+char M[200][4];
+char IR[4];
+int IC=0;
+int C=0;
+char R[4];
+
+void executeUserProgram();
+
+int main()
+{
+    strcpy(M[0],"GD10");
+    strcpy(M[1],"PD10");
+    strcpy(M[2],"LR20");
+    strcpy(M[3],"SR20");
+    strcpy(M[4],"XX30");
+    strcpy(M[5],"H");
+
+    executeUserProgram();
+
+    return 0;
+}
+
+void executeUserProgram()
+{
+    while(1)
+    {
+        strcpy(IR,M[IC]);
+        IC++;
+
+        if(IR[0]=='G' && IR[1]=='D')
+        {
+            printf("Read Operation\n");
+        }
+
+        else if(IR[0]=='P' && IR[1]=='D')
+        {
+            printf("Write Operation\n");
+        }
+
+        else if(IR[0]=='L' && IR[1]=='R')
+        {
+            printf("Load Register\n");
+        }
+
+        else if(IR[0]=='S' && IR[1]=='R')
+        {
+            printf("Store Register\n");
+        }
+
+        else if(IR[0]=='C' && IR[1]=='R')
+        {
+            printf("Compare\n");
+        }
+
+        else if(IR[0]=='B' && IR[1]=='T')
+        {
+            printf("Branch True\n");
+        }
+
+        else if(IR[0]=='H')
+        {
+            printf("Program Halted\n");
+            break;
+        }
+
+        else
+        {
+            printf("Opcode Error\n");
+            break;
+        }
+
+        if(IR[2]<'0' || IR[2]>'9' || IR[3]<'0' || IR[3]>'9')
+        {
+            printf("Operand Error\n");
+            break;
+        }
+    }
+}
+```
+
+---
+
+# Question 2
+
+# Virtual Address to Real Address Conversion
+
+## Given:
+
+```text id="qznq0l"
+Page Table = [11, 23, 05]
+
+VA = 12
+Page Size = 10
+```
+
+## Solution
+
+```text id="omk4ij"
+Virtual Address = 12
+
+Page Number = 12 / 10 = 1
+Offset = 12 % 10 = 2
+
+Page Table Entry at index 1 = 23
+
+Real Address = 23 * 10 + 2
+             = 232
+```
+
+---
+
+# Program for Address Mapping
+
+```c id="6daxw2"
+#include<stdio.h>
+
+int main()
+{
+    int pageTable[3]={11,23,5};
+
+    int VA=12;
+
+    int page=VA/10;
+    int offset=VA%10;
+
+    int frame=pageTable[page];
+
+    int RA=(frame*10)+offset;
+
+    printf("Virtual Address = %d\n",VA);
+    printf("Page Number = %d\n",page);
+    printf("Offset = %d\n",offset);
+    printf("Frame Number = %d\n",frame);
+    printf("Real Address = %d\n",RA);
+
+    return 0;
+}
+```
+
+---
+
+# Welcome Message Program using GD and PD
+
+## User Program
+
+```text id="aqutk8"
+GD10
+PD10
+H
+```
+
+---
+
+# OS Execution Code
+
+```c id="jlwmru"
+#include<stdio.h>
+#include<string.h>
+
+char M[400][4];
+char buffer[40];
+char IR[4];
+int IC=0;
+
+void LOAD();
+void EXECUTE();
+
+int main()
+{
+    LOAD();
+    EXECUTE();
+
+    return 0;
+}
+
+void LOAD()
+{
+    strcpy(M[0],"GD10");
+    strcpy(M[1],"PD10");
+    strcpy(M[2],"H");
+
+    strcpy(buffer,"WELCOME");
+}
+
+void EXECUTE()
+{
+    while(1)
+    {
+        strcpy(IR,M[IC]);
+        IC++;
+
+        if(IR[0]=='G' && IR[1]=='D')
+        {
+            printf("Data Loaded\n");
+        }
+
+        else if(IR[0]=='P' && IR[1]=='D')
+        {
+            printf("%s\n",buffer);
+        }
+
+        else if(IR[0]=='H')
+        {
+            printf("Program Halted\n");
+            break;
+        }
+    }
+}
+```
+
+---
+
+# Question 3
+
+# Add Arithmetic Instruction to Instruction Set
+
+## New Instruction
+
+```text id="csm40v"
+AD → Add
+```
+
+---
+
+# User Program
+
+```text id="s09a72"
+LR10
+AD11
+SR12
+PD12
+H
+```
+
+Meaning:
+
+* Load value from location 10
+* Add value from location 11
+* Store result in location 12
+* Print result
+
+---
+
+# C Program
+
+```c id="n76t3f"
+#include<stdio.h>
+#include<string.h>
+#include<stdlib.h>
+
+char M[200][4];
+char IR[4];
+char R[4];
+int IC=0;
+
+void execute();
+
+int main()
+{
+    strcpy(M[0],"LR10");
+    strcpy(M[1],"AD11");
+    strcpy(M[2],"SR12");
+    strcpy(M[3],"PD12");
+    strcpy(M[4],"H");
+
+    strcpy(M[10],"5");
+    strcpy(M[11],"3");
+
+    execute();
+
+    return 0;
+}
+
+void execute()
+{
+    while(1)
+    {
+        strcpy(IR,M[IC]);
+        IC++;
+
+        int loc=(IR[2]-'0')*10+(IR[3]-'0');
+
+        if(IR[0]=='L' && IR[1]=='R')
+        {
+            strcpy(R,M[loc]);
+        }
+
+        else if(IR[0]=='A' && IR[1]=='D')
+        {
+            int a=atoi(R);
+            int b=atoi(M[loc]);
+
+            sprintf(R,"%d",a+b);
+        }
+
+        else if(IR[0]=='S' && IR[1]=='R')
+        {
+            strcpy(M[loc],R);
+        }
+
+        else if(IR[0]=='P' && IR[1]=='D')
+        {
+            printf("Result = %s\n",M[loc]);
+        }
+
+        else if(IR[0]=='H')
+        {
+            printf("Program Halted\n");
+            break;
+        }
+    }
+}
+```
